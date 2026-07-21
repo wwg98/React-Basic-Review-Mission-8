@@ -2,9 +2,9 @@ import StudyItem from "./StudyItem";
 
 export default function StudyList({ items, favoriteIds, handleToggleFavorite }) {
   return (
-    <>
-      <h2>학습 목록</h2>
-      <ul>
+    <div className="mt-4">
+      <h5 className="fw-bold mb-3" style={{ fontSize: '1rem' }}>학습 목록</h5>
+      <div className="d-flex flex-column gap-3">
         {items.map(item => {
           const isFavorite = favoriteIds.includes(item.id);
 
@@ -17,7 +17,7 @@ export default function StudyList({ items, favoriteIds, handleToggleFavorite }) 
             />
           );
         })}
-      </ul>
-    </>
+      </div>
+    </div>
   );
 }

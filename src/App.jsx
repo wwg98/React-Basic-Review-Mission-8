@@ -1,6 +1,9 @@
 import { useState, useMemo, useCallback, useRef, useEffect } from "react";
 import reactData from "./data/data.json";
 import StudyList from "./components/StudyList.jsx";
+import SearchForm from "./components/SearchForm.jsx";
+import CategoryFilter from "./components/CategoryFilter.jsx";
+import StudySummary from "./components/StudySummary.jsx";
 import "./App.css";
 
 function App() {
@@ -74,53 +77,35 @@ function App() {
   useRef;
 
   return (
-    <>
-      <div>
-        <h2>검색</h2>
-        <input
-          ref={searchInputRef}
-          type="text"
-          value={keyword}
-          onChange={e => setKeyword(e.target.value)}
-          placeholder="학습 항목 검색"
-        />
-        <button type="button" onClick={handleFocusSearch} style={{ marginLeft: "8px" }}>
-          검색창으로 이동
-        </button>
-        <button type="button" onClick={handleReset} style={{ marginLeft: "8px" }}>
-          필터 초기화
-        </button>
-        <div style={{ marginTop: "10px", fontSize: "14px", color: "#555" }}>
-          <p>현재 검색어: {keyword}</p>
-          <p>이전 검색어: {prevKeywordRef.current}</p>
-        </div>
+    <div className="container mt-5 p-4 bg-white rounded shadow-sm" style={{ maxWidth: '900px' }}>
+      <div className="text-center mb-4">
+        <h5 className="text-primary fw-bold" style={{ fontSize: '1rem' }}>React Basic Review Mission 8</h5>
+        <h1 className="fw-bold mb-3">React Hooks 학습 목록 관리</h1>
+        <p className="text-secondary">
+          useState, useMemo, useCallback, useRef를 활용한 복습 미션입니다.
+        </p>
       </div>
-      <div>
-        <h2>카테고리 필터</h2>
-        <button
-          onClick={() => {
-            categoryChange("all");
-            setFavoriteOnly(false);
-          }}>
-          전체 항목 보기
-        </button>
-        <button onClick={() => categoryChange("concept")}>concept</button>
-        <button onClick={() => categoryChange("library")}>library</button>
-        <button onClick={() => categoryChange("hook")}>hook </button>
-        <button onClick={() => setFavoriteOnly(true)}> 즐겨찾기만 보기</button>
-      </div>
-      <div>
-        <h2>난이도 필터</h2>
-        <button onClick={() => setLevel("all")}>전체 난이도</button>
-        <button onClick={() => setLevel("basic")}>basic</button>
-        <button onClick={() => setLevel("intermediate")}>intermediate</button>
-      </div>
-      <div>
-        <p>App 렌더링 횟수: {renderCount.current}</p>
-        <p>전체 항목: {summary.total}개</p>
-        <p>현재 표시: {summary.visible}개</p>
-        <p>즐겨찾기: {summary.favorite}개</p>
-      </div>
+      <SearchForm
+        keyword={keyword}
+        setKeyword={setKeyword}
+        searchInputRef={searchInputRef}
+        handleFocusSearch={handleFocusSearch}
+        handleReset={handleReset}
+        prevKeyword={prevKeywordRef.current}
+      />
+      <CategoryFilter
+        category={category}
+        favoriteOnly={favoriteOnly}
+        level={level}
+        categoryChange={categoryChange}
+        setFavoriteOnly={setFavoriteOnly}
+        setLevel={setLevel}
+      />
+
+      <StudySummary
+        renderCount={renderCount.current}
+        summary={summary}
+      />
       {filteredData.length === 0 && (
         <p style={{ color: "red", fontWeight: "bold", marginTop: "20px" }}>
           조건에 맞는 학습 항목이 없습니다.
@@ -134,7 +119,7 @@ function App() {
           handleToggleFavorite={handleToggleFavorite}
         />
       )}
-    </>
+    </div>
   );
 }
 
